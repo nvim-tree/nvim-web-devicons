@@ -38,6 +38,10 @@ style-fix:
 lint:
 	luacheck lua scripts
 
+test:
+	DEVICONS_PREFER_EXTENSION=0 nvim --clean --headless --cmd 'set rtp^=.' -l scripts/test_prefer_extension.lua
+	DEVICONS_PREFER_EXTENSION=1 nvim --clean --headless --cmd 'set rtp^=.' -l scripts/test_prefer_extension.lua
+
 filetypes:
 	./scripts/filetypes.sh
 
@@ -45,4 +49,4 @@ clean:
 	rm -rf vim-colortemplate
 	rm -rf mini-align
 
-.PHONY: all clean generate colors-check style-check style-fix lint filetypes
+.PHONY: all clean generate colors-check style-check style-fix lint test filetypes

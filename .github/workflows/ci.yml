@@ -52,6 +52,9 @@ jobs:
       - name: make colors-check
         run: make colors-check
 
+      - name: make test
+        run: make test
+
   filetypes:
     runs-on: ubuntu-latest
     steps:
