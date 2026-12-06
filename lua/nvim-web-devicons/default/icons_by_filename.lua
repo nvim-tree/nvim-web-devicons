@@ -16,6 +16,7 @@ return {
   [".env"]                       = { icon = "", color = "#FAF743", cterm_color = "227", name = "Env"                      },
   [".eslintignore"]              = { icon = "", color = "#4B32C3", cterm_color = "56",  name = "EslintIgnore"             },
   [".eslintrc"]                  = { icon = "", color = "#4B32C3", cterm_color = "56",  name = "Eslintrc"                 },
+  [".fennelrc"]                  = { icon = "", color = "#FFF3D7", cterm_color = "230", name = "Fennelrc"                 },
   [".git-blame-ignore-revs"]     = { icon = "", color = "#F54D27", cterm_color = "196", name = "GitBlameIgnore"           },
   [".gitattributes"]             = { icon = "", color = "#F54D27", cterm_color = "196", name = "GitAttributes"            },
   [".gitconfig"]                 = { icon = "", color = "#F54D27", cterm_color = "196", name = "GitConfig"                },

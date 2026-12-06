@@ -16,6 +16,7 @@ return { -- this file is generated from lua/nvim-web-devicons/default/icons_by_f
   [".env"]                       = { icon = "", color = "#32310D", cterm_color = "236", name = "Env"                      },
   [".eslintignore"]              = { icon = "", color = "#4B32C3", cterm_color = "56",  name = "EslintIgnore"             },
   [".eslintrc"]                  = { icon = "", color = "#4B32C3", cterm_color = "56",  name = "Eslintrc"                 },
+  [".fennelrc"]                  = { icon = "", color = "#33312B", cterm_color = "236", name = "Fennelrc"                 },
   [".git-blame-ignore-revs"]     = { icon = "", color = "#B83A1D", cterm_color = "160", name = "GitBlameIgnore"           },
   [".gitattributes"]             = { icon = "", color = "#B83A1D", cterm_color = "160", name = "GitAttributes"            },
   [".gitconfig"]                 = { icon = "", color = "#B83A1D", cterm_color = "160", name = "GitConfig"                },
