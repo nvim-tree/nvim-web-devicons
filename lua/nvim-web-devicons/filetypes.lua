@@ -173,6 +173,7 @@ return {
   ["r"] = "r",
   ["rasi"] = "rasi",
   ["razor"] = "razor",
+  ["rbs"] = "rbs",
   ["res"] = "rescript",
   ["resi"] = "rescript",
   ["rlib"] = "rlib",
