@@ -105,6 +105,7 @@ return { -- this file is generated from lua/nvim-web-devicons/default/icons_by_f
   ["dump"]           = { icon = "", color = "#494848", cterm_color = "238", name = "Dump"                       },
   ["dwg"]            = { icon = "󰻫", color = "#576342", cterm_color = "58",  name = "AutoCADDwg"                 },
   ["dxf"]            = { icon = "󰻫", color = "#576342", cterm_color = "58",  name = "AutoCADDxf"                 },
+  ["dylib"]          = { icon = "", color = "#494A47", cterm_color = "239", name = "DynamicLibrary"             },
   ["ebook"]          = { icon = "", color = "#755836", cterm_color = "94",  name = "Ebook"                      },
   ["ebuild"]         = { icon = "", color = "#4C416E", cterm_color = "60",  name = "GentooBuild"                },
   ["edn"]            = { icon = "", color = "#36677C", cterm_color = "24",  name = "Edn"                        },

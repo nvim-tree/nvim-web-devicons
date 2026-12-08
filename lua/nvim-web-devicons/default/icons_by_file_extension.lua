@@ -105,6 +105,7 @@ return {
   ["dump"]           = { icon = "", color = "#DAD8D8", cterm_color = "188", name = "Dump"                       },
   ["dwg"]            = { icon = "󰻫", color = "#839463", cterm_color = "101", name = "AutoCADDwg"                 },
   ["dxf"]            = { icon = "󰻫", color = "#839463", cterm_color = "101", name = "AutoCADDxf"                 },
+  ["dylib"]          = { icon = "", color = "#DCDDD6", cterm_color = "253", name = "DynamicLibrary"             },
   ["ebook"]          = { icon = "", color = "#EAB16D", cterm_color = "215", name = "Ebook"                      },
   ["ebuild"]         = { icon = "", color = "#4C416E", cterm_color = "60",  name = "GentooBuild"                },
   ["edn"]            = { icon = "", color = "#519ABA", cterm_color = "74",  name = "Edn"                        },
