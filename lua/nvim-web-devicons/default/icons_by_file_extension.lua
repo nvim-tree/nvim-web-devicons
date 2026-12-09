@@ -38,6 +38,7 @@ return {
   ["blade.php"]      = { icon = "", color = "#F05340", cterm_color = "203", name = "Blade"                      },
   ["blend"]          = { icon = "󰂫", color = "#EA7600", cterm_color = "208", name = "Blender"                    },
   ["blp"]            = { icon = "󰺾", color = "#5796E2", cterm_color = "68",  name = "Blueprint"                  },
+  ["blyx"]           = { icon = "󰻀", color = "#00A8FF", cterm_color = "39",  name = "Blyx"                       },
   ["bmp"]            = { icon = "", color = "#A074C4", cterm_color = "140", name = "Bmp"                        },
   ["bqn"]            = { icon = "", color = "#24A148", cterm_color = "35",  name = "APL"                        },
   ["brep"]           = { icon = "󰻫", color = "#839463", cterm_color = "101", name = "BoundaryRepresentation"     },

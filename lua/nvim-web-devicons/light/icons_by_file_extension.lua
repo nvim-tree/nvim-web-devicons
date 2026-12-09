@@ -38,6 +38,7 @@ return { -- this file is generated from lua/nvim-web-devicons/default/icons_by_f
   ["blade.php"]      = { icon = "", color = "#A0372B", cterm_color = "124", name = "Blade"                      },
   ["blend"]          = { icon = "󰂫", color = "#9C4F00", cterm_color = "130", name = "Blender"                    },
   ["blp"]            = { icon = "󰺾", color = "#3A6497", cterm_color = "25",  name = "Blueprint"                  },
+  ["blyx"]           = { icon = "󰻀", color = "#0070AA", cterm_color = "24",  name = "Blyx"                       },
   ["bmp"]            = { icon = "", color = "#6B4D83", cterm_color = "96",  name = "Bmp"                        },
   ["bqn"]            = { icon = "", color = "#1B7936", cterm_color = "28",  name = "APL"                        },
   ["brep"]           = { icon = "󰻫", color = "#576342", cterm_color = "58",  name = "BoundaryRepresentation"     },
