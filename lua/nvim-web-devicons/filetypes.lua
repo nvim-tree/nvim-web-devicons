@@ -98,6 +98,7 @@ return {
   ["http"] = "http",
   ["hurl"] = "hurl",
   ["hyprlang"] = "hyprland",
+  ["icalendar"] = "ical",
   ["ico"] = "ico",
   ["idlang"] = "pro",
   ["import"] = "import",
