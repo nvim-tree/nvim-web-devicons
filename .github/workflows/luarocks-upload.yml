@@ -26,7 +26,7 @@ jobs:
           LUX_API_KEY: ${{ secrets.LUX_API_KEY }}
         with:
           summary: Nerd Font icons for neovim
-          version: ${{ github.ref == 'refs/heads/master' && 'dev' || github.ref_name }}
+          version: ${{ github.ref == 'refs/heads/master' && 'scm' || github.ref_name }}
           detailed_description: |
             Coloured Nerd Font file icons for neovim.
 
