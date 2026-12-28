@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
       - run: pip install pre-commit
       - run: pre-commit autoupdate
       - uses: peter-evans/create-pull-request@v7
