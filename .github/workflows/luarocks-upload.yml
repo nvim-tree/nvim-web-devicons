@@ -1,4 +1,4 @@
-name: Release
+name: LuaRocks Upload
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: LuaRocks Upload
-        uses: nvim-neorocks/luarocks-tag-release@v8
+        uses: nvim-neorocks/luarocks-tag-release@v9
         env:
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
         with:
