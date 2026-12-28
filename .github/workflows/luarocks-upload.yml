@@ -15,7 +15,7 @@ jobs:
       - name: LuaRocks Upload
         uses: nvim-neorocks/luarocks-tag-release@v9
         env:
-          LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
+          LUX_API_KEY: ${{ secrets.LUX_API_KEY }}
         with:
           summary: Nerd Font icons for neovim
           detailed_description: |
