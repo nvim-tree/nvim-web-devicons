@@ -41,6 +41,7 @@ lint:
 test:
 	DEVICONS_PREFER_EXTENSION=0 nvim --clean --headless --cmd 'set rtp^=.' -l scripts/test_prefer_extension.lua
 	DEVICONS_PREFER_EXTENSION=1 nvim --clean --headless --cmd 'set rtp^=.' -l scripts/test_prefer_extension.lua
+	nvim --clean --headless --cmd 'set rtp^=.' -l scripts/test_setup.lua
 
 filetypes:
 	./scripts/filetypes.sh

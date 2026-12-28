@@ -276,42 +276,34 @@ end
 
 local if_nil = vim.nonnil or vim.F.if_nil
 function M.setup(opts)
-  if loaded then
-    return
-  end
-
   loaded = true
 
-  user_icons = opts or {}
+  -- Merge with the options from any previous setup call, so that a later
+  -- setup (e.g. the user's own, after another plugin already called setup
+  -- without arguments) still takes effect, while a later setup without
+  -- options keeps the previously configured options.
+  user_icons = vim.tbl_extend("force", user_icons or {}, opts or {})
 
-  if user_icons.default then
-    global_opts.default = true
-  end
-
-  if user_icons.strict then
-    global_opts.strict = true
-  end
-
-  if user_icons.prefer_extension then
-    global_opts.prefer_extension = true
-  end
-
-  if user_icons.prefix then
-    global_opts.prefix = true
-  end
+  global_opts.default = if_nil(user_icons.default, global_opts.default)
+  global_opts.strict = if_nil(user_icons.strict, global_opts.strict)
+  global_opts.prefer_extension = if_nil(user_icons.prefer_extension, global_opts.prefer_extension)
+  global_opts.prefix = if_nil(user_icons.prefix, global_opts.prefix)
 
   global_opts.color_icons = if_nil(user_icons.color_icons, global_opts.color_icons)
 
   if user_icons.variant == "light" or user_icons.variant == "dark" then
     global_opts.variant = user_icons.variant
-
-    -- Reload the icons after setting variant option
-    refresh_icons()
   end
 
   if type(user_icons.blend) == "number" then
     global_opts.blend = user_icons.blend
   end
+
+  -- Reset the icon tables and accumulated overrides, so that user icons are
+  -- (re)applied below from a pristine state, with this call's options
+  -- replacing any previously supplied table for the same option.
+  global_opts.override = {}
+  refresh_icons()
 
   apply_user_icons()
 
