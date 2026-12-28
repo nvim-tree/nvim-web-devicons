@@ -8,19 +8,25 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}
-  queue: max
+  cancel-in-progress: false
 
 jobs:
   luarocks-upload:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Debug github context
+        env:
+          GH_CTX: ${{ toJSON(github) }}
+        run: |
+          echo "$GH_CTX" | jq 'del(.token)'
       - name: LuaRocks Upload
         uses: nvim-neorocks/luarocks-tag-release@v9
         env:
           LUX_API_KEY: ${{ secrets.LUX_API_KEY }}
         with:
           summary: Nerd Font icons for neovim
+          version: ${{ github.ref == 'refs/heads/master' && 'dev' || github.ref_name }}
           detailed_description: |
             Coloured Nerd Font file icons for neovim.
 
