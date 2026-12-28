@@ -2,10 +2,13 @@ name: LuaRocks Upload
 
 on:
   push:
-    tags:
-      - 'v*'
-
+    branches:
+      - master
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  queue: max
 
 jobs:
   luarocks-upload:
