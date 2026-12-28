@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.101.1](https://github.com/nvim-tree/nvim-web-devicons/compare/nvim-web-devicons-v0.101.0...nvim-web-devicons-v0.101.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **luarocks:** repackage for luarocks, publish dev releases from master ([c6e0242](https://github.com/nvim-tree/nvim-web-devicons/commit/c6e02424d951f13404272ba82fc2ac7ebae4f3cf))
+
 ## [0.101.0](https://github.com/nvim-tree/nvim-web-devicons/compare/nvim-web-devicons-v0.100.0...nvim-web-devicons-v0.101.0) (2026-12-28)
 
 
