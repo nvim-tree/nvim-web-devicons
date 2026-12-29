@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.101.2](https://github.com/nvim-tree/nvim-web-devicons/compare/nvim-web-devicons-v0.101.1...nvim-web-devicons-v0.101.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **luarocks:** ensure correct version is used by luarocks-release: dev or tag ([9282c64](https://github.com/nvim-tree/nvim-web-devicons/commit/9282c64ef8d17ff3df065933ba8a0e53600e3024))
+* **luarocks:** only upload major.minor.release versions, not dev ([ceff8b0](https://github.com/nvim-tree/nvim-web-devicons/commit/ceff8b0fcdd571290b9364386c7bad7cb2eac4e6))
+* **luarocks:** use scm version instead of dev for rolling release ([567ab1b](https://github.com/nvim-tree/nvim-web-devicons/commit/567ab1b3bf6c4ee39ed80e3ef0bf2514df0923f3))
+
 ## [0.101.1](https://github.com/nvim-tree/nvim-web-devicons/compare/nvim-web-devicons-v0.101.0...nvim-web-devicons-v0.101.1) (2026-12-28)
 
 
