@@ -1,11 +1,14 @@
 ---:checkhealth nvim-web-devicons
----Display all icons and their group highlighted, followed by the concrete definition
+---Display the configuration, then all icons and their group highlighted, followed by the concrete definition
 
 local devicons = require "nvim-web-devicons"
 
 local M = {}
 
 local namespace_health_id = vim.api.nvim_create_namespace "NvimWebDeviconsHealth"
+
+-- names of the options reported, overrides are reported as icons
+local OPTIONS = { "blend", "color_icons", "default", "prefer_extension", "prefix", "strict", "variant" }
 
 ---@class (exact) IconDisplay for :checkhealth
 ---@field tag string filename, os or extension
@@ -85,6 +88,21 @@ local function report_icons(icons, header, groups)
   end
 end
 
+---Report the options in effect, including those not set
+---@param opts table
+local function report_configuration(opts)
+  vim.health.start "Configuration"
+
+  -- calling setup here would cause a later call by the user to be ignored
+  if not devicons.has_loaded() then
+    vim.health.info 'Icons are not highlighted until require("nvim-web-devicons").setup() is called'
+  end
+
+  for _, name in ipairs(OPTIONS) do
+    vim.health.info(string.format("%s: %s", name, vim.inspect(opts[name])))
+  end
+end
+
 ---Highlight the reported icons.
 ---The report is written to the health buffer in one change, after check returns, hence wait for that change.
 ---@param groups table<string, string> highlight group by reported text
@@ -108,20 +126,16 @@ local function highlight_report(groups)
   })
 end
 
----Report each set of icons: icon, <tag>, group, concrete highlight definition
+---Report the configuration and each set of icons: icon, <tag>, group, concrete highlight definition
 function M.check()
   local groups = {}
+  local opts = devicons._get_opts()
 
-  -- calling setup here would cause a later call by the user to be ignored
-  if not devicons.has_loaded() then
-    vim.health.start "Setup"
-    vim.health.info 'Icons are not highlighted until require("nvim-web-devicons").setup() is called'
-  end
+  report_configuration(opts)
 
   report_icons({ [""] = devicons.get_default_icon() }, "Default", groups)
-  local overrides = devicons._get_overrides()
-  if next(overrides) then
-    report_icons(overrides, "Overrides", groups)
+  if next(opts.override) then
+    report_icons(opts.override, "Overrides", groups)
   end
   report_icons(devicons.get_icons_by_filename(), "By File Name", groups)
   report_icons(devicons.get_icons_by_extension(), "By File Extension", groups)

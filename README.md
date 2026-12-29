@@ -54,7 +54,7 @@ PRs are always welcome! Please see [CONTRIBUTING](CONTRIBUTING.md)
 
 ### Viewing
 
-Run `:checkhealth nvim-web-devicons` to see all icons and their highlighting.
+Run `:checkhealth nvim-web-devicons` to see your configuration, and all icons and their highlighting.
 
 ### Variants
 
