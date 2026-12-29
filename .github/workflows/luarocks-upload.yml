@@ -1,9 +1,7 @@
 name: LuaRocks Upload
 
+# release-please manually triggers this workflow passing --ref "v1.2.3"; on.push is only triggered by user credentials
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +24,6 @@ jobs:
           LUX_API_KEY: ${{ secrets.LUX_API_KEY }}
         with:
           summary: Nerd Font icons for neovim
-          version: ${{ github.ref == 'refs/heads/master' && 'scm' || github.ref_name }}
           detailed_description: |
             Coloured Nerd Font file icons for neovim.
 
