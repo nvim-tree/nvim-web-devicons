@@ -151,7 +151,7 @@ docker run --rm -ti --user "`id -u`:`id -g`" -v "$(pwd):/host" -w /host nvim-web
 
 # Test
 
-Run `:NvimWebDeviconsHiTest` to view the icons and their highlighting.
+Run `:checkhealth nvim-web-devicons` to view the icons and their highlighting.
 
 Start *Neovim* with `TERM=xterm-256color nvim ...` to test cterm.
 

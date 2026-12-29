@@ -24,7 +24,7 @@ A `lua` fork of [vim-devicons](https://github.com/ryanoasis/vim-devicons).
 
 ## Requirements
 
-- [neovim >=0.7.0](https://github.com/neovim/neovim/wiki/Installing-Neovim)
+- [neovim >=0.10.0](https://github.com/neovim/neovim/wiki/Installing-Neovim)
 - [A Patched Nerd Font](https://www.nerdfonts.com/) >= 3.3
 
 ## Installation
@@ -54,7 +54,7 @@ PRs are always welcome! Please see [CONTRIBUTING](CONTRIBUTING.md)
 
 ### Viewing
 
-Run `:NvimWebDeviconsHiTest` to see all icons and their highlighting.
+Run `:checkhealth nvim-web-devicons` to see all icons and their highlighting.
 
 ### Variants
 
