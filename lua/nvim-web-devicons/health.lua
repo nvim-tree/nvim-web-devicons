@@ -7,9 +7,6 @@ local M = {}
 
 local namespace_health_id = vim.api.nvim_create_namespace "NvimWebDeviconsHealth"
 
--- names of the options reported, overrides are reported as icons
-local OPTIONS = { "blend", "color_icons", "default", "prefer_extension", "prefix", "strict", "variant" }
-
 ---@class (exact) IconDisplay for :checkhealth
 ---@field tag string filename, os or extension
 ---@field name string name without prefix
@@ -88,18 +85,15 @@ local function report_icons(icons, header, groups)
   end
 end
 
----Report the options in effect, including those not set
----@param opts table
-local function report_configuration(opts)
+---Report the options passed to setup
+local function report_configuration()
   vim.health.start "Configuration"
 
   -- calling setup here would cause a later call by the user to be ignored
-  if not devicons.has_loaded() then
+  if devicons.has_loaded() then
+    vim.health.info(vim.inspect(devicons._get_user_opts()))
+  else
     vim.health.info 'Icons are not highlighted until require("nvim-web-devicons").setup() is called'
-  end
-
-  for _, name in ipairs(OPTIONS) do
-    vim.health.info(string.format("%s: %s", name, vim.inspect(opts[name])))
   end
 end
 
@@ -129,13 +123,13 @@ end
 ---Report the configuration and each set of icons: icon, <tag>, group, concrete highlight definition
 function M.check()
   local groups = {}
-  local opts = devicons._get_opts()
 
-  report_configuration(opts)
+  report_configuration()
 
   report_icons({ [""] = devicons.get_default_icon() }, "Default", groups)
-  if next(opts.override) then
-    report_icons(opts.override, "Overrides", groups)
+  local overrides = devicons._get_overrides()
+  if next(overrides) then
+    report_icons(overrides, "Overrides", groups)
   end
   report_icons(devicons.get_icons_by_filename(), "By File Name", groups)
   report_icons(devicons.get_icons_by_extension(), "By File Extension", groups)

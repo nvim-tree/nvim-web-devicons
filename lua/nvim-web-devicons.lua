@@ -116,11 +116,18 @@ local function refresh_icons()
   icons[1] = default_icon
 end
 
----Options in effect, for :checkhealth
+---Options passed to setup, for :checkhealth
 ---@private
----@return table
-function M._get_opts()
-  return global_opts
+---@return table|nil nil when setup has not been called
+function M._get_user_opts()
+  return user_icons
+end
+
+---All user overrides, for :checkhealth
+---@private
+---@return table<string, Icon>
+function M._get_overrides()
+  return global_opts.override
 end
 
 local function get_highlight_name(data)
