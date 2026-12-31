@@ -85,18 +85,6 @@ local function report_icons(icons, header, groups)
   end
 end
 
----Report the options passed to setup
-local function report_configuration()
-  vim.health.start "Configuration"
-
-  -- calling setup here would cause a later call by the user to be ignored
-  if devicons.has_loaded() then
-    vim.health.info(vim.inspect(devicons._get_user_opts()))
-  else
-    vim.health.info 'Icons are not highlighted until require("nvim-web-devicons").setup() is called'
-  end
-end
-
 ---Highlight the reported icons.
 ---The report is written to the health buffer in one change, after check returns, hence wait for that change.
 ---@param groups table<string, string> highlight group by reported text
@@ -122,9 +110,16 @@ end
 
 ---Report the configuration and each set of icons: icon, <tag>, group, concrete highlight definition
 function M.check()
-  local groups = {}
+  vim.health.start "Configuration"
 
-  report_configuration()
+  -- calling setup here would cause a later call by the user to be ignored
+  if not devicons.has_loaded() then
+    vim.health.info "Plugin not initialised: run setup()"
+    return
+  end
+  vim.health.info(vim.inspect(devicons._get_user_opts()))
+
+  local groups = {}
 
   report_icons({ [""] = devicons.get_default_icon() }, "Default", groups)
   local overrides = devicons._get_overrides()
